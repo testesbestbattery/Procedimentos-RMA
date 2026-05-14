@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <!-- ============== RESPONSIVIDADE =================== -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Sistema RMA</title>
+
+
+  <!-- ==================== CSS ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="style/style.css">
+
+</head>
+
+<!-- ===================== BODY ========================== -->
+
+<body>
+
+  <!-- ============== BOTÃO DE TEMA ==================== -->
+  <div class="theme-toggle">
+
+    <button
+      id="themeButton"
+      title="Alterar tema">
+
+      🌙
+
+    </button>
+
+  </div>
+
+
+  <!-- ============ CONTAINER PRINCIPAL =============== -->
+
+  <main class="container">
+
+    <!-- ============== CARD CENTRAL ================= -->
+
+    <div class="card">
+
+      <div class="logo-area">
+
+
+        <h1>Sistema RMA</h1>
+		
+        <p>
+          Guia Operacional Interno
+        </p>
+
+      </div>
+
+
+      <!-- =========== USUÁRIO ===================== -->
+
+      <div class="form-group">
+
+        <!-- ========= LABEL USUÁRIO ============= -->
+
+        <label>
+          Nome do usuário
+        </label>
+
+        <input
+          type="text"
+          id="userName"
+          placeholder="Digite seu nome">
+
+      </div>
+
+
+      <div class="form-group">
+
+        <!-- ===== LABEL PROCEDIMENTOS =========== -->
+
+        <label>
+          Selecione o procedimento
+        </label>
+
+        <!-- ===== SELECT PROCEDIMENTOS ========== -->
+ 
+
+        <select id="procedureSelect">
+
+          <!-- ========= OPÇÃO PADRÃO ========= -->
+
+          <option value="">
+            Selecione...
+          </option>
+          <!-- ========= ENTRADA ============== -->
+          <option value="entrada.html">
+            Entrada
+          </option>
+          <!-- ========= LAUDOS =============== -->
+          <option value="laudos.html">
+            Laudos
+          </option>
+          <!-- ========= PRODUÇÃO ============= -->
+          <option value="producao.html">
+            Produção
+          </option>
+          <!-- ========= SAÍDA ================ -->
+          <option value="saida.html">
+            Saída
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- ============== BOTÕES ==================== -->
+        Área de ações principais
+      -->
+
+      <div class="button-group">
+
+
+        <button
+          class="primary-btn"
+          onclick="enterSystem()">
+
+          Entrar
+
+        </button>
+
+        <!-- ======== BOTÃO COPIAR ============== -->
+
+        <button
+          class="secondary-btn"
+          onclick="copyName()">
+
+          Copiar Nome
+
+        </button>
+
+      </div>
+
+      <!-- ============== MENSAGENS ================= -->
+    
+      <div
+        id="message"
+        class="message">
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ================= RODAPÉ ======================== -->
+
+  <footer>
+
+    Sistema interno BBDI • Offline
+
+  </footer>
+
+  <!-- ================= JAVASCRIPT ==================== -->
+
+
+  <script src="scripts/app.js"></script>
+
+</body>
+
+
+</html>

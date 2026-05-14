@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Procedimento de Notas - RMA
+  </title>
+
+  <!-- CSS PRINCIPAL -->
+  <link
+    rel="stylesheet"
+    href="style/style.css">
+
+</head>
+
+<body>
+
+<!-- BOTÃO TEMA -->
+
+<div class="theme-toggle">
+
+  <button
+    id="themeButton"
+    title="Alterar tema">
+
+    🌙
+
+  </button>
+
+</div>
+
+  <!-- CONTEÚDO -->
+
+  <main class="page-container">
+
+    <!-- TÍTULO -->
+
+    <header class="top-bar">
+
+  <div>
+
+    <h1>
+      Procedimento de Notas - RMA
+    </h1>
+
+    <p>
+      Procedimento operacional de notas
+    </p>
+
+  </div>
+
+  <!-- NOVO: usuário -->
+ <div class="user-box">
+
+  <span id="userDisplay">
+    Usuário
+  </span>
+
+</div>
+
+</header>
+    <!-- ========================= -->
+    <!-- SEÇÃO 1 -->
+    <!-- ========================= -->
+
+  <section class="section">
+
+  <h2>
+Abertura dos Sistemas
+  </h2>
+
+  <button
+    class="secondary-btn mb-20"
+    onclick="toggleSecao1()">
+
+    Ocultar 
+
+  </button>
+
+  <div id="secao1Content">
+
+    <!-- RMA -->
+
+    <div class="step">
+
+      <div class="bold mb-10">
+
+        Sistema RMA
+
+      </div>
+
+      <div>
+
+        • Abrir aba M1<br>
+        • Copiar ticket
+
+      </div>
+
+    </div>
+
+    <!-- ZENDESK -->
+
+    <div class="step">
+
+      <div class="bold mb-10">
+
+        Sistema Zendesk
+
+      </div>
+
+      <div>
+
+        • Abrir o ticket<br>
+        • Verificar se é PF ou PJ
+
+      </div>
+
+      <div class="danger-text mt-10">
+
+        (Não fazer PJ)
+
+      </div>
+
+    </div>
+
+    <!-- PROTHEUS -->
+
+    <div class="step">
+
+      <div class="bold mb-10">
+
+        Sistema Protheus
+
+      </div>
+
+      <div class="mb-10">
+
+        • Opção Ambiente = 5
+
+      </div>
+
+      <div class="mb-10">
+
+        • Pesquisar:<br>
+
+        Pedidos de Venda →
+        Faturamento →
+        Pedidos de Venda
+
+      </div>
+
+      <div class="mb-10">
+
+        • Buscar por:<br>
+
+        Filial + Código de Barras
+
+      </div>
+
+      <div>
+
+        • Fechar aba após consulta
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- ========================= -->
+    <!-- SEÇÃO 2 -->
+    <!-- ========================= -->
+
+    <section class="section">
+
+      <h2>
+       Seleção de Cliente
+      </h2>
+
+      <!-- ALERTA -->
+
+      <div class="title-box">
+
+        Verificar no Zendesk e no Protheus
+        o nome do cliente antes de continuar.
+
+      </div>
+
+      <!-- FLUXO -->
+
+      <div class="step highlight">
+
+        Outras ações →
+        Opções BBDI →
+        Retorno BBDI
+
+      </div>
+
+      <!-- SELECT CLIENTE -->
+
+      <label class="bold">
+
+        Selecione o tipo de cliente:
+
+      </label>
+
+      <select id="clienteTipo">
+
+        <option value="">
+          Selecione...
+        </option>
+
+        <option value="pf">
+          PF
+        </option>
+
+        <option value="pj">
+          PJ
+        </option>
+
+      </select>
+
+      <!-- PJ -->
+
+      <div
+        id="pjBox"
+        class="box danger hidden">
+
+        NÃO FAZER PROCESSO PARA PJ.
+
+      </div>
+
+      <!-- PF -->
+
+      <div
+        id="pfBox"
+        class="hidden">
+
+        <div class="box success">
+
+          Cliente PF selecionado.
+
+        </div>
+
+        <!-- PROCESSO -->
+
+        <label class="bold mt-20">
+
+          Selecione o tipo de processo:
+
+        </label>
+
+        <select id="processoTipo">
+
+          <option value="">
+            Selecione...
+          </option>
+
+          <option value="troca">
+            Cancelamento / Troca
+          </option>
+
+          <option value="garantia">
+            Garantia = Beneficiamento
+          </option>
+
+        </select>
+
+        <!-- TROCA -->
+
+        <div
+          id="trocaBox"
+          class="box hidden">
+
+          <h3 class="mb-15">
+
+            Configuração
+
+          </h3>
+
+          <ul>
+
+            <li>
+              <span class="bold">
+                Tipo:
+              </span>
+
+              Devolução
+            </li>
+
+            <li>
+              <span class="bold">
+                Tipo de Entrada:
+              </span>
+
+              108
+            </li>
+
+            <li>
+              <span class="bold">
+                Frete:
+              </span>
+
+              Mantém
+              (apagar somente quando for devolução parcial)
+            </li>
+
+            <li>
+              Conferir produto e quantidade
+            </li>
+
+            <li>
+              <span class="bold">
+                Armazém:
+              </span>
+
+              Sempre M1
+            </li>
+
+            <li>
+              <span class="bold">
+                RMA:
+              </span>
+
+              Laudo
+            </li>
+
+            <li>
+              Preencher nota fiscal e adicionar número do ticket
+            </li>
+
+          </ul>
+
+          <!-- COMPENSAÇÃO -->
+
+          <label class="bold mt-20">
+
+            Tipo de compensação:
+
+          </label>
+
+          <select id="compensacaoTipo">
+
+            <option value="">
+              Selecione...
+            </option>
+
+            <option value="bb">
+              Compensação BB Baterias
+            </option>
+
+            <option value="mwl">
+              Compensação MWL
+            </option>
+
+          </select>
+
+          <!-- BB -->
+
+          <div
+            id="bbBox"
+            class="box danger hidden">
+
+            NÃO COMPENSAR 1020, 1030, 1040.
+
+          </div>
+
+          <!-- MWL -->
+
+          <div
+            id="mwlBox"
+            class="box success hidden">
+
+            COMPENSAR 0101, 0102.
+
+          </div>
+
+        </div>
+
+        <!-- GARANTIA -->
+
+        <div
+          id="garantiaBox"
+          class="box hidden">
+
+          <h3 class="mb-15">
+
+            Configuração
+
+          </h3>
+
+          <ul>
+
+            <li>
+              <span class="bold">
+                Tipo:
+              </span>
+
+              Beneficiamento
+            </li>
+
+            <li>
+              <span class="bold">
+                Tipo de Entrada:
+              </span>
+
+              204
+            </li>
+
+            <li>
+              <span class="bold">
+                Frete:
+              </span>
+
+              Apagar
+            </li>
+
+            <li>
+              Conferir produto e quantidade
+            </li>
+
+            <li>
+              <span class="bold">
+                Armazém:
+              </span>
+
+              M1
+            </li>
+
+            <li>
+              <span class="bold">
+                RMA:
+              </span>
+
+              Laudo
+            </li>
+
+            <li>
+              Preencher nota fiscal e adicionar número do ticket
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- ZENDESK -->
+    <!-- ========================= -->
+
+    <section class="section">
+
+      <h2>
+        Zendesk / Fluxo de Processos
+      </h2>
+
+      <div class="step">
+
+        <div class="bold mb-10">
+
+          No Zendesk
+
+        </div>
+
+        <div class="mb-15">
+
+          Nome do atendente
+
+        </div>
+
+        <div class="bold mb-10">
+
+          Fluxo de Processos
+
+        </div>
+
+        <div class="mb-10">
+
+          • BB Baterias CPF4 = Macro CPF5
+
+        </div>
+
+        <div class="mb-10">
+
+          • MWL CPF4 = Macro END →
+          (Fluxo de processos NFR-1 nota fiscal sem RMA mercado livre - BBbaterias)
+
+        </div>
+
+        <div class="mb-10">
+
+          • Gênio = Macro END
+
+        </div>
+
+        <div>
+
+          • Garantia ou Troca = Macro END
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+  
+  
+  <button
+  class="copy-float-btn primary-btn"
+  onclick="copyName()">
+
+  Copiar Nome
+
+</button>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+  // =========================
+  // USUÁRIO
+  // =========================
+
+  const userDisplay =
+    document.getElementById(
+      'userDisplay'
+    );
+
+  const savedUser =
+    localStorage.getItem(
+      'userName'
+    );
+
+  if (
+    savedUser &&
+    userDisplay
+  ) {
+
+    userDisplay.innerHTML =
+      savedUser;
+  }
+
+  // =========================
+  // ELEMENTOS
+  // =========================
+
+  const clienteTipo =
+    document.getElementById(
+      'clienteTipo'
+    );
+
+  const pjBox =
+    document.getElementById(
+      'pjBox'
+    );
+
+  const pfBox =
+    document.getElementById(
+      'pfBox'
+    );
+
+  const processoTipo =
+    document.getElementById(
+      'processoTipo'
+    );
+
+  const trocaBox =
+    document.getElementById(
+      'trocaBox'
+    );
+
+  const garantiaBox =
+    document.getElementById(
+      'garantiaBox'
+    );
+
+  const compensacaoTipo =
+    document.getElementById(
+      'compensacaoTipo'
+    );
+
+  const bbBox =
+    document.getElementById(
+      'bbBox'
+    );
+
+  const mwlBox =
+    document.getElementById(
+      'mwlBox'
+    );
+
+  // =========================
+  // CLIENTE
+  // =========================
+
+  clienteTipo.addEventListener(
+    'change',
+    function () {
+
+      pjBox.classList.add(
+        'hidden'
+      );
+
+      pfBox.classList.add(
+        'hidden'
+      );
+
+      if (this.value === 'pj') {
+
+        pjBox.classList.remove(
+          'hidden'
+        );
+      }
+
+      if (this.value === 'pf') {
+
+        pfBox.classList.remove(
+          'hidden'
+        );
+      }
+    }
+  );
+
+  // =========================
+  // PROCESSO
+  // =========================
+
+  processoTipo.addEventListener(
+    'change',
+    function () {
+
+      trocaBox.classList.add(
+        'hidden'
+      );
+
+      garantiaBox.classList.add(
+        'hidden'
+      );
+
+      if (this.value === 'troca') {
+
+        trocaBox.classList.remove(
+          'hidden'
+        );
+      }
+
+      if (this.value === 'garantia') {
+
+        garantiaBox.classList.remove(
+          'hidden'
+        );
+      }
+    }
+  );
+
+  // =========================
+  // COMPENSAÇÃO
+  // =========================
+
+  compensacaoTipo.addEventListener(
+    'change',
+    function () {
+
+      bbBox.classList.add(
+        'hidden'
+      );
+
+      mwlBox.classList.add(
+        'hidden'
+      );
+
+      if (this.value === 'bb') {
+
+        bbBox.classList.remove(
+          'hidden'
+        );
+      }
+
+      if (this.value === 'mwl') {
+
+        mwlBox.classList.remove(
+          'hidden'
+        );
+      }
+    }
+  );
+
+  // =========================
+  // COPIAR NOME
+  // =========================
+
+  function copyName() {
+
+    const savedUser =
+      localStorage.getItem(
+        'userName'
+      );
+
+    if (!savedUser) {
+
+      alert(
+        'Nenhum usuário salvo.'
+      );
+
+      return;
+    }
+
+    navigator.clipboard.writeText(
+      savedUser
+    );
+  }
+
+  // =========================
+  // TEMA CLARO / ESCURO
+  // =========================
+
+  const themeButton =
+    document.getElementById(
+      'themeButton'
+    );
+
+  const savedTheme =
+    localStorage.getItem(
+      'theme'
+    );
+
+  if (savedTheme === 'dark') {
+
+    document.body.classList.add(
+      'dark-mode'
+    );
+
+    themeButton.innerHTML = '☀️';
+  }
+
+  themeButton.addEventListener(
+    'click',
+    () => {
+
+      document.body.classList.toggle(
+        'dark-mode'
+      );
+
+      const isDark =
+        document.body.classList.contains(
+          'dark-mode'
+        );
+
+      if (isDark) {
+
+        themeButton.innerHTML = '☀️';
+
+        localStorage.setItem(
+          'theme',
+          'dark'
+        );
+
+      } else {
+
+        themeButton.innerHTML = '🌙';
+
+        localStorage.setItem(
+          'theme',
+          'light'
+        );
+      }
+    }
+  );
+
+  // =========================
+  // TOGGLE SEÇÃO 1
+  // =========================
+
+  function toggleSecao1() {
+
+    const secao =
+      document.getElementById(
+        'secao1Content'
+      );
+
+    const botao =
+      event.target;
+
+    secao.classList.toggle(
+      'hidden'
+    );
+
+    if (
+      secao.classList.contains(
+        'hidden'
+      )
+    ) {
+
+      botao.innerHTML =
+        'Mostrar Seção 1';
+
+    } else {
+
+      botao.innerHTML =
+        'Ocultar Seção 1';
+    }
+  }
+
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+Projeto — Sistema RMA Offline
+Descrição Geral
+
+O Sistema RMA Offline será um sistema interno em HTML desenvolvido para auxiliar o setor nas rotinas operacionais diárias através de um guia visual e interativo de procedimentos.
+
+O objetivo principal é centralizar processos, instruções e fluxos operacionais em um único ambiente simples, leve e totalmente offline, permitindo fácil acesso em qualquer computador do setor sem necessidade de instalação, servidor ou internet.
+
+O sistema será utilizado como:
+
+Manual operacional
+Guia de processos
+Fluxo de trabalho interno
+Apoio para treinamentos
+Padronização de procedimentos
+Objetivos do Projeto
+Organizar os processos do setor
+Centralizar informações operacionais
+Reduzir erros de procedimento
+Facilitar treinamento de novos colaboradores
+Padronizar fluxos internos
+Criar um sistema simples e fácil de manter
+Permitir expansão futura conforme necessidade do setor
+Tecnologias Utilizadas
+
+O sistema será desenvolvido utilizando:
+
+HTML
+CSS
+JavaScript
+
+Sem utilização de:
+
+banco de dados
+internet
+servidor
+instalação
+frameworks externos
+Funcionamento
+
+O sistema funcionará de forma totalmente local.
+
+Basta:
+
+copiar a pasta do sistema
+abrir o arquivo index.html
+utilizar normalmente
+
+Compatível com:
+
+Windows
+navegadores modernos
+ambiente corporativo offline
+Estrutura do Projeto
+Sistema-RMA/
+│
+├── index.html
+├── entrada.html
+├── laudos.html
+├── producao.html
+├── saida.html
+│
+├── scripts/
+│   └── app.js
+│
+├── styles/
+│   └── style.css
+│
+└── assets/
+Estrutura dos Arquivos
+index.html
+
+Página principal do sistema.
+
+Funções:
+
+menu principal
+navegação
+visão geral do fluxo operacional
+acesso rápido às áreas do setor
+entrada.html
+
+Área responsável pelos procedimentos de entrada de produtos.
+
+Pode conter:
+
+validações PF/PJ
+tipos de entrada
+conferência inicial
+compensações
+regras operacionais
+laudos.html
+
+Área destinada aos laudos técnicos e decisões do processo.
+
+Pode conter:
+
+garantia aprovada
+mau uso
+sem defeito
+beneficiamento
+decisões técnicas
+producao.html
+
+Área operacional de produção e beneficiamento.
+
+Pode conter:
+
+recuperação
+retrabalho
+produção interna
+acompanhamento de processos
+saida.html
+
+Área responsável pela finalização do processo.
+
+Pode conter:
+
+emissão de nota
+retorno ao cliente
+encerramento
+atualização de fluxo
+Pasta scripts/
+app.js
+
+Arquivo principal JavaScript do sistema.
+
+Responsável por:
+
+interações da interface
+menus
+validações
+botões
+exibição de informações
+automações simples
+regras de fluxo
+Pasta styles/
+style.css
+
+Arquivo principal de estilização visual.
+
+Responsável por:
+
+layout
+cores
+menus
+botões
+organização visual
+identidade do sistema
+Pasta assets/
+
+Pasta destinada a arquivos visuais.
+
+Pode conter:
+
+logotipo
+ícones
+imagens futuras
+Características do Sistema
+Offline
+Leve
+Simples
+Fácil manutenção
+Fácil expansão
+Fácil distribuição entre computadores
+Baixo consumo de recursos
+Expansão Futura
+
+O sistema poderá futuramente receber:
+
+sistema de pesquisa
+botões copiar
+checklists
+macros Zendesk
+armazenamento local
+relatórios
+anotações diárias
+controle de processos
+dashboards internos
+Público Utilizado
+
+Sistema desenvolvido para uso interno do setor RMA/BBDI com foco operacional e organizacional.
+
+Status do Projeto
+
+Projeto em desenvolvimento contínuo, sendo expandido conforme aprendizado e evolução dos processos internos do setor.
